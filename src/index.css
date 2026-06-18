@@ -1,0 +1,484 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --bg: #FCFBF7;
+  --text-primary: #171717;
+  --text-secondary: #5B5B5B;
+  --text-muted: #8A8A8A;
+  --border: #D8D2C7;
+  --accent: #A52A1A;
+  --accent-light: rgba(165, 42, 26, 0.08);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+
+  --space-gutter: clamp(1.5rem, 5vw, 5rem);
+  --space-col: clamp(1rem, 3vw, 3rem);
+
+  --line-body: 1.75;
+  --line-display: 1.05;
+  --line-heading: 1.15;
+}
+
+/* ─── Reset & Base ──────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 18px;
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: var(--line-body);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ─── Paper Texture ─────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+}
+
+/* Vignette edges — slightly stronger */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(160, 148, 125, 0.13) 100%
+  );
+}
+
+/* ─── Typography ────────────────────────────────────────────── */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+.font-ui      { font-family: var(--font-ui); }
+
+/* Drop cap */
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-size: 5em;
+  font-weight: 700;
+  line-height: 0.78;
+  float: left;
+  margin-right: 0.1em;
+  margin-top: 0.08em;
+  color: var(--text-primary);
+  padding-right: 0.02em;
+}
+
+/* ─── Layout Primitives ─────────────────────────────────────── */
+.container-editorial {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: var(--space-gutter);
+}
+
+.col-text {
+  max-width: 72ch;
+  margin-inline: auto;
+}
+
+.col-wide {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+/* ─── Thin Rules ─────────────────────────────────────────────── */
+.rule {
+  border: none;
+  border-top: 1px solid var(--border);
+  width: 100%;
+}
+
+.rule-thick {
+  border: none;
+  border-top: 2px solid var(--text-primary);
+  width: 100%;
+}
+
+.rule-double {
+  position: relative;
+  height: 5px;
+  border: none;
+}
+.rule-double::before,
+.rule-double::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--text-primary);
+}
+.rule-double::before { top: 0; }
+.rule-double::after  { top: 3px; }
+
+/* ─── Labels / Overlines ─────────────────────────────────────── */
+.label-editorial {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.label-meta {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* ─── Article Body Text ──────────────────────────────────────── */
+.body-text {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.82;
+  color: var(--text-primary);
+}
+
+.body-text + .body-text {
+  text-indent: 1.5em;
+}
+
+/* ─── Pull Quote ──────────────────────────────────────────────── */
+.pull-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--text-primary);
+  position: relative;
+}
+
+.pull-quote::before {
+  content: '\201C';
+  font-family: var(--font-display);
+  font-size: 4em;
+  line-height: 1;
+  position: absolute;
+  left: -0.5em;
+  top: 0.15em;
+  color: var(--border);
+  font-style: normal;
+}
+
+/* ─── Navigation ──────────────────────────────────────────────── */
+.nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: left;
+  z-index: 1000;
+  transition: transform 0.1s linear;
+}
+
+/* ─── Image Styles ────────────────────────────────────────────── */
+.editorial-image {
+  display: block;
+  width: 100%;
+  filter: saturate(0.88) contrast(1.04);
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.editorial-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23grain)' opacity='0.04'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* ─── Scroll-driven animated elements ────────────────────────── */
+.reveal-text {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.reveal-fade {
+  opacity: 0;
+}
+
+.reveal-line {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ─── Callout box ────────────────────────────────────────────── */
+.callout-box {
+  border-left: 2px solid var(--accent);
+  padding: 1.25rem 1.5rem;
+  background: var(--accent-light);
+}
+
+/* ─── Statistic ──────────────────────────────────────────────── */
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* ─── Section heading ───────────────────────────────────────── */
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+/* ─── List editorial ────────────────────────────────────────── */
+.list-editorial li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1.5rem;
+}
+
+.list-editorial li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─── Footnotes ─────────────────────────────────────────────── */
+.footnote-marker {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  vertical-align: super;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ─── Header nav hide/show ──────────────────────────────────── */
+.site-header {
+  transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.site-header.hidden {
+  transform: translateY(-100%);
+}
+
+/* ─── Back to top ───────────────────────────────────────────── */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 500;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.back-to-top:hover {
+  background: var(--text-primary);
+  color: var(--bg);
+  border-color: var(--text-primary);
+}
+
+/* ─── Crop mark decorations ─────────────────────────────────── */
+.crop-mark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0.2;
+}
+.crop-mark::before,
+.crop-mark::after {
+  content: '';
+  position: absolute;
+  background: var(--text-primary);
+}
+.crop-mark.tl::before { top: 0; left: 0; right: 0; height: 1px; }
+.crop-mark.tl::after  { top: 0; left: 0; bottom: 0; width: 1px; }
+.crop-mark.tr::before { top: 0; left: 0; right: 0; height: 1px; }
+.crop-mark.tr::after  { top: 0; right: 0; bottom: 0; width: 1px; }
+.crop-mark.bl::before { bottom: 0; left: 0; right: 0; height: 1px; }
+.crop-mark.bl::after  { top: 0; left: 0; bottom: 0; width: 1px; }
+.crop-mark.br::before { bottom: 0; left: 0; right: 0; height: 1px; }
+.crop-mark.br::after  { top: 0; right: 0; bottom: 0; width: 1px; }
+
+/* ─── Code block ─────────────────────────────────────────────── */
+.code-block {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  background: #F4F1EB;
+  border: 1px solid var(--border);
+  padding: 1.5rem 1.75rem;
+  overflow-x: auto;
+  color: var(--text-primary);
+}
+
+/* ─── Hover interactions ─────────────────────────────────────── */
+.hover-underline {
+  position: relative;
+  text-decoration: none;
+}
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+/* ─── Reading time pill ──────────────────────────────────────── */
+.reading-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 0.25em 0.75em;
+}
+
+/* ─── Masthead number ────────────────────────────────────────── */
+.masthead-issue {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ─── Section nav dot ────────────────────────────────────────── */
+.section-nav-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: all 0.2s ease;
+}
+.section-nav-dot.active {
+  background: var(--accent);
+  transform: scale(1.4);
+}
+
+/* ─── Responsive helpers ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --space-gutter: 1.25rem;
+  }
+
+  .list-editorial li {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .pull-quote::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-text,
+  .reveal-fade,
+  .reveal-line {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ─── Print / PDF ────────────────────────────────────────────── */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  /* suppress browser header/footer chrome */
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* hide UI overlays */
+  .print-hide,
+  .nav-progress,
+  .back-to-top,
+  body::before,
+  body::after { display: none !important; }
+
+  /* un-fix positioned elements so layout flows naturally */
+  body  { background: var(--bg) !important; }
+  main  { padding-top: 0 !important; }
+
+  /* body padding replaces @page margin (margin:0 kills browser chrome) */
+  body { padding: 12mm !important; }
+
+  /* full-width container */
+  .container-editorial { max-width: 100% !important; padding-inline: 0 !important; }
+
+  /* keep key blocks together */
+  figure, blockquote, .callout-box, .pull-quote { break-inside: avoid; page-break-inside: avoid; }
+  h2, h3 { break-after: avoid; page-break-after: avoid; }
+
+  /* images: no filter, keep border */
+  .editorial-image { filter: none !important; border: 1px solid var(--border); }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* force all GSAP-animated classes to final visible state */
+  .reveal-text, .reveal-fade { opacity: 1 !important; transform: none !important; }
+  .reveal-line { transform: none !important; }
+  * { clip-path: none !important; }
+}
